@@ -1,0 +1,109 @@
+﻿@model List<Microsoft.AspNetCore.Identity.IdentityUser>
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<style>
+    .page-title {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        color: #2d2d2d;
+    }
+
+    .users-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,.08);
+        overflow: hidden;
+    }
+
+    .users-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .users-table thead {
+        background: #b67a42;
+        color: white;
+    }
+
+    .users-table th {
+        padding: 18px;
+        text-align: left;
+        font-size: 18px;
+    }
+
+    .users-table td {
+        padding: 16px 18px;
+        border-bottom: 1px solid #eee;
+        font-size: 16px;
+    }
+
+    .users-table tbody tr:hover {
+        background: #f8f8f8;
+    }
+
+    .user-email {
+        font-weight: 600;
+    }
+
+    .empty-phone {
+        color: #999;
+        font-style: italic;
+    }
+
+    .user-count {
+        margin-bottom: 20px;
+        color: #666;
+        font-size: 18px;
+    }
+</style>
+
+<h1 class="page-title">👥 Користувачі</h1>
+
+<div class="user-count">
+    Всього зареєстровано користувачів:
+    <strong>@Model.Count</strong>
+</div>
+
+<div class="users-card">
+
+    <table class="users-table">
+
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Логін</th>
+                <th>Телефон</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td class="user-email">@user.Email</td>
+
+                    <td>@user.UserName</td>
+
+                    <td>
+                        @if (string.IsNullOrEmpty(user.PhoneNumber))
+                        {
+                            <span class="empty-phone">Не вказано</span>
+                        }
+                        else
+                        {
+                            @user.PhoneNumber
+                        }
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

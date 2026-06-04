@@ -1,0 +1,254 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@{
+    ViewData["Title"] = "Про нас";
+}
+
+<div class="container about-page">
+
+    <!-- HERO -->
+
+    <section class="about-hero">
+
+        <div class="about-left">
+
+            <h1>Про нас</h1>
+
+            <h3>
+                Меблі, в які закохуєшся
+                з першого погляду
+            </h3>
+
+            <p>
+                Ми — команда, яка створює стильні,
+                якісні та функціональні меблі для вашого дому.
+
+                Працюємо для того, щоб кожен клієнт
+                відчував комфорт, затишок і задоволення
+                від покупки.
+            </p>
+
+            <a asp-controller="Furniture"
+               asp-action="Index"
+               class="about-btn">
+
+                Перейти до каталогу
+
+            </a>
+
+        </div>
+
+        <div class="about-right">
+
+            <img src="~/images/about-main.png" />
+
+        </div>
+
+    </section>
+
+    <!-- WHY US -->
+
+    <section class="why-us">
+
+        <h2>Чому обирають нас?</h2>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+
+                <div class="why-icon">🛡</div>
+
+                <h4>Якість</h4>
+
+                <p>
+                    Ми ретельно обираємо матеріали
+                    та працюємо лише з перевіреними виробниками.
+                </p>
+
+            </div>
+
+            <div class="why-card">
+
+                <div class="why-icon">⭐</div>
+
+                <h4>Дизайн</h4>
+
+                <p>
+                    Сучасні та стильні рішення,
+                    які пасують до будь-якого інтер'єру.
+                </p>
+
+            </div>
+
+            <div class="why-card">
+
+                <div class="why-icon">👍</div>
+
+                <h4>Комфорт</h4>
+
+                <p>
+                    Меблі створені для вашого
+                    комфорту та затишку щодня.
+                </p>
+
+            </div>
+
+            <div class="why-card">
+
+                <div class="why-icon">🚚</div>
+
+                <h4>Доставка</h4>
+
+                <p>
+                    Швидка та надійна доставка
+                    по всій Україні у зручний для вас час.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MISSION -->
+
+    <section class="mission-section">
+
+        <div class="mission-image">
+
+            <img src="~/images/about-table.png" />
+
+        </div>
+
+        <div class="mission-text">
+
+            <h2>Наша місія</h2>
+
+            <p>
+                Наша місія — зробити ваш дім
+                красивішим, зручнішим і функціональнішим.
+
+                Ми віримо, що меблі —
+                це не просто предмети, а частина
+                вашого життя, тому створюємо їх
+                із любов'ю та увагою до деталей.
+            </p>
+
+            <a asp-controller="Furniture"
+               asp-action="Index"
+               class="about-btn">
+
+                Дізнатися більше про товари
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- STATS -->
+
+    <section class="stats-section">
+
+        <h2>Нам довіряють</h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-box">
+
+                <div class="stat-icon">👥</div>
+
+                <h3>1000+</h3>
+
+                <p>Задоволених клієнтів</p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <div class="stat-icon">🪑</div>
+
+                <h3>2500+</h3>
+
+                <p>Товарів у каталозі</p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <div class="stat-icon">🏅</div>
+
+                <h3>5 років</h3>
+
+                <p>На ринку меблів</p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <div class="stat-icon">🇺🇦</div>
+
+                <h3>По всій Україні</h3>
+
+                <p>Доставка та сервіс</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact-banner">
+
+        <div>
+
+            <h3>Є питання? Ми завжди на зв'язку!</h3>
+
+            <p>
+                Звертайтесь — допоможемо
+                з вибором і відповімо на всі запитання.
+            </p>
+
+        </div>
+
+        <a asp-controller="Home"
+           asp-action="Contacts"
+           class="contact-btn">
+
+            Зв'язатися з нами
+
+        </a>
+
+    </section>
+  <section class="location-section">
+
+
+    <div class="location-card">
+
+        <div class="location-info">
+
+            <h3>Наш магазин</h3>
+
+            <p>Пн-Пт: 09:00 – 18:00</p>
+
+            <p>Сб-Нд: вихідний</p>
+
+            <p>📞 +38 (099) 999-99-99</p>
+
+        </div>
+
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2547.7405661006137!2d30.296689634771138!3d50.315433386611765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4b4281e35b241%3A0x6e8de81d121c7898!2z0LLRg9C70LjRhtGPINCl0YDQtdGJ0LDRgtC40LosIDMxLCDQkdC-0Y_RgNC60LAsINCa0LjRl9Cy0YHRjNC60LAg0L7QsdC70LDRgdGC0YwsIDA4MTUw!5e0!3m2!1sru!2sua!4v1780395204871!5m2!1sru!2sua"
+            loading="lazy">
+        </iframe>
+
+    </div>
+
+</section>
+</div>

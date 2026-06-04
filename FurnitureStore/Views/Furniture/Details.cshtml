@@ -1,0 +1,204 @@
+﻿@model FurnitureStore.Models.Furniture
+
+@{
+    ViewData["Title"] = "Деталі товару";
+}
+
+<div class="container mt-5">
+
+    <div class="product-page">
+
+        <!-- IMAGE -->
+
+        <div class="product-image-side">
+
+            <img src="@Model.ImageUrl"
+                 class="product-big-image" />
+
+        </div>
+
+        <!-- INFO -->
+
+        <div class="product-info-side">
+
+            <span class="stock-badge">
+                ● В наявності
+            </span>
+
+            <h1 class="product-title">
+                @Model.Name
+            </h1>
+
+            <div class="product-price">
+                @Model.Price грн
+            </div>
+
+            <p class="product-description">
+                @Model.Description
+            </p>
+
+            <!-- FEATURES -->
+
+            <div class="mini-features">
+
+                <div>✓ Сучасний дизайн</div>
+
+                <div>✓ Якісні матеріали</div>
+
+                <div>✓ Комфорт у використанні</div>
+
+                <div>✓ Надійна конструкція</div>
+
+            </div>
+
+            <!-- BUTTON -->
+            <div class="buy-section">
+
+                <!-- QUANTITY -->
+
+                <div class="quantity-box">
+
+                    <button type="button" onclick="decreaseQty()">-</button>
+
+                    <span id="quantityValue">1</span>
+
+                    <button type="button" onclick="increaseQty()">+</button>
+
+                </div>
+
+                <!-- ADD TO CART -->
+                @if (Model.QuantityInStock > 0)
+                {
+                    <form asp-controller="Cart"
+                          asp-action="AddToCart"
+                          method="post"
+                          class="cart-form">
+
+                        <input type="hidden"
+                               name="id"
+                               value="@Model.Id" />
+
+                        <input type="hidden"
+                               id="quantityInput"
+                               name="quantity"
+                               value="1" />
+
+                        <button type="submit"
+                                class="btn-add-cart">
+                            Додати в кошик
+                        </button>
+
+                    </form>
+
+                    <p style="color:green; margin-top:10px;">
+                        ✅ В наявності: @Model.QuantityInStock шт.
+                    </p>
+                }
+                else
+                {
+                    <button class="btn btn-secondary" disabled>
+                        ❌ Немає в наявності
+                    </button>
+
+                    <p style="color:red; margin-top:10px;">
+                        Товар тимчасово відсутній на складі
+                    </p>
+                }
+
+            </div>
+
+            
+
+            <!-- BENEFITS -->
+
+            <div class="benefits-box">
+
+                <div class="benefit-item">
+
+                    🚚 Безкоштовна доставка від 50 000 грн
+
+                </div>
+
+                <div class="benefit-item">
+
+                    ↩ Повернення протягом 14 днів
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CHARACTERISTICS -->
+
+    <div class="details-card mt-5">
+
+        <h3 class="details-title">
+            Характеристики
+        </h3>
+
+       @{
+    var specs = Model.Характеристики?
+        .Split('\n')
+        ?? Array.Empty<string>();
+}
+
+        <div class="specs-grid">
+
+            @foreach (var spec in specs)
+            {
+                if (!string.IsNullOrWhiteSpace(spec))
+                {
+                    <div class="spec-box">
+                        @spec
+                    </div>
+                }
+            }
+
+        </div>
+
+    </div>
+
+    <!-- DESCRIPTION -->
+
+    <div class="details-card mt-5 mb-5">
+
+        <h3 class="details-title">
+            Опис товару
+        </h3>
+
+        <p class="full-description">
+            @Model.ДетальнийОпис
+        </p>
+
+    </div>
+
+</div>
+<script>
+
+    let quantity = 1;
+
+    function increaseQty() {
+
+        quantity++;
+
+        document.getElementById("quantityValue").innerText = quantity;
+
+        document.getElementById("quantityInput").value = quantity;
+    }
+
+    function decreaseQty() {
+
+        if (quantity > 1) {
+
+            quantity--;
+
+            document.getElementById("quantityValue").innerText = quantity;
+
+            document.getElementById("quantityInput").value = quantity;
+        }
+    }
+
+</script>

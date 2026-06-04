@@ -1,0 +1,221 @@
+﻿@model IEnumerable<FurnitureStore.Models.Order>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Замовлення";
+}
+
+<style>
+    .page-title {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #2d2d2d;
+    }
+
+    .orders-count {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 25px;
+    }
+
+    .orders-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,.08);
+    }
+
+    .orders-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .orders-table thead {
+        background: #b67a42;
+        color: white;
+    }
+
+    .orders-table th {
+        padding: 16px;
+        text-align: left;
+    }
+
+    .orders-table td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .orders-table tbody tr:hover {
+        background: #f8f8f8;
+    }
+
+    .price {
+        font-weight: bold;
+        color: #198754;
+    }
+
+    .delivery {
+        background: #e7f3ff;
+        color: #0d6efd;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 14px;
+    }
+
+    .payment {
+        background: #fff3cd;
+        color: #856404;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 14px;
+    }
+
+    .date {
+        color: #666;
+        white-space: nowrap;
+    }
+</style>
+
+<h1 class="page-title">🛒 Замовлення</h1>
+
+<div class="orders-count">
+    Всього замовлень:
+    <strong>@Model.Count()</strong>
+</div>
+
+<div class="orders-card table-scroll">
+    <table class="orders-table">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Клієнт</th>
+                <th>Телефон</th>
+
+                <th>Адреса</th>
+                <th>Доставка</th>
+                <th>Оплата</th>
+                <th>Сума</th>
+                <th>Дата</th>
+                <th>Статус</th>
+                <th>Дія</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.Id</td>
+
+                    <td>
+                        <strong>@item.Name</strong>
+                    </td>
+
+                    <td>@item.Phone</td>
+
+                    <td>@item.Address</td>
+
+                    <td>
+                        <span class="delivery">
+                            @item.DeliveryType
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="payment">
+                            @item.PaymentType
+                        </span>
+                    </td>
+
+                    <td class="price">
+                        @item.TotalPrice.ToString("N2") грн
+                    </td>
+
+                    <td class="date">
+                        @item.OrderDate.ToString("dd.MM.yyyy")
+                        <br />
+                        @item.OrderDate.ToString("HH:mm")
+                    </td>
+
+                    <td>
+                        @item.Status
+                    </td>
+
+                    <td>
+
+                        <form asp-action="ChangeStatus"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@item.Id" />
+
+                            <select name="status"
+                                    onchange="this.form.submit()"
+                                    class="form-select form-select-sm">
+
+                                <option value="В обробці">
+                                    В обробці
+                                </option>
+
+                                <option value="Підтверджено">
+                                    Підтверджено
+                                </option>
+
+                                <option value="Відправлено">
+                                    Відправлено
+                                </option>
+
+                                <option value="Доставлено">
+                                    Доставлено
+                                </option>
+
+                                <option value="Повернення оформлено">
+                                    Повернення оформлено
+                                </option>
+
+                                <option value="Повернення підтверджено">
+                                    Повернення підтверджено
+                                </option>
+
+                            </select>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

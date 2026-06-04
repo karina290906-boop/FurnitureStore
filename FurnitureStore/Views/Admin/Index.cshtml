@@ -1,0 +1,118 @@
+﻿@{
+    Layout = "_AdminLayout";
+}
+
+<style>
+    .dashboard-title {
+        font-size: 52px;
+        font-weight: 700;
+        color: #2d2d2d;
+        margin-bottom: 35px;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    .dashboard-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0,0,0,.08);
+        transition: all .3s ease;
+        border-left: 6px solid #b67a42;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    }
+
+    .dashboard-icon {
+        font-size: 50px;
+        margin-bottom: 15px;
+    }
+
+    .dashboard-name {
+        font-size: 26px;
+        font-weight: 700;
+        color: #2d2d2d;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-count {
+        font-size: 48px;
+        font-weight: bold;
+        color: #b67a42;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-text {
+        color: #666;
+        font-size: 16px;
+    }
+</style>
+
+<h1 class="dashboard-title">
+    Панель керування
+</h1>
+
+<div class="dashboard-grid">
+
+    <div class="dashboard-card">
+
+        <div class="dashboard-icon">📦</div>
+
+        <div class="dashboard-name">
+            Товари
+        </div>
+
+        <div class="dashboard-count">
+            @ViewBag.ProductsCount
+        </div>
+
+        <div class="dashboard-text">
+            Управління товарами магазину
+        </div>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <div class="dashboard-icon">🛒</div>
+
+        <div class="dashboard-name">
+            Замовлення
+        </div>
+
+        <div class="dashboard-count">
+            @ViewBag.OrdersCount
+        </div>
+
+        <div class="dashboard-text">
+            Замовлення клієнтів
+        </div>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <div class="dashboard-icon">👥</div>
+
+        <div class="dashboard-name">
+            Користувачі
+        </div>
+
+        <div class="dashboard-count">
+            @ViewBag.UsersCount
+        </div>
+
+        <div class="dashboard-text">
+            Зареєстровані користувачі
+        </div>
+
+    </div>
+
+</div>

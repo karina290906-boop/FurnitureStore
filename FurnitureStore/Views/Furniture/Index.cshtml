@@ -1,0 +1,91 @@
+﻿@model IEnumerable<FurnitureStore.Models.Furniture>
+
+@{
+    ViewData["Title"] = "Каталог меблів";
+}
+
+
+
+<h2 class="mb-4 text-center">Каталог меблів</h2>
+
+<!-- 📂 КАТЕГОРІЇ -->
+<div class="text-center mb-4">
+
+    <a asp-action="Index" class="btn btn-outline-dark m-1">Всі</a>
+
+    <a asp-action="Index" asp-route-category="Шафи" class="btn btn-outline-dark m-1">Шафи</a>
+
+    <a asp-action="Index" asp-route-category="Дивани" class="btn btn-outline-dark m-1">Дивани</a>
+
+    <a asp-action="Index" asp-route-category="Ліжка" class="btn btn-outline-dark m-1">Ліжка</a>
+
+    <a asp-action="Index" asp-route-category="Столи" class="btn btn-outline-dark m-1">Столи</a>
+
+    <a asp-action="Index" asp-route-category="Крісла" class="btn btn-outline-dark m-1">Крісла</a>
+
+</div>
+
+<!-- 🛒 ТОВАРИ -->
+<div class="row">
+
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm product-card">
+
+                <!-- Фото -->
+                <img src="@item.ImageUrl" class="card-img-top product-image" />
+
+                <!-- Контент -->
+                <div class="card-body text-center">
+
+                    <h5 class="card-title">@item.Name</h5>
+
+                    <p class="text-muted">@item.Category</p>
+
+                    <h4 class="text-primary">@item.Price грн</h4>
+
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-dark btn-sm mt-2">
+                        Детальніше
+                    </a>
+
+                    @if (item.QuantityInStock > 0)
+                    {
+                        <form asp-controller="Cart"
+                              asp-action="AddToCart"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@item.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-dark w-100 mt-2">
+
+                                В кошик
+
+                            </button>
+
+                        </form>
+
+                        <small class="text-success">
+                            В наявності: @item.QuantityInStock шт.
+                        </small>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary w-100 mt-2" disabled>
+                            ❌ Немає в наявності
+                        </button>
+
+                        <small class="text-danger d-block mt-2">
+                            Товар закінчився
+                        </small>
+                    }
+
+                </div>
+            </div>
+        </div>
+    }
+
+</div>

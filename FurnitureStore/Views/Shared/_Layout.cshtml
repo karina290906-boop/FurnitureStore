@@ -1,0 +1,381 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FurnitureStore</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/FurnitureStore.styles.css" asp-append-version="true" />
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div class="top-banner">
+
+        Акція тижня: знижка -10% на перше замовлення! Промокод:
+        <strong>WELCOME10</strong>
+
+    </div>
+    <header>
+
+        <div class="top-bar">
+
+            <div class="top-left">
+
+                <span>📍 м. Боярка, вул. Меблева, 12</span>
+
+                <span>🕒 Пн–Пт 9:00 - 18:00</span>
+
+                <span>📞 +380999999999</span>
+
+            </div>
+
+        </div>
+
+        <div class="main-header">
+
+            <!-- LOGO -->
+
+            <a class="logo"
+               asp-controller="Home"
+               asp-action="Index">
+
+                 Магазин меблів
+
+            </a>
+
+            <!-- SEARCH -->
+
+            <div class="search-wrapper">
+
+                <form class="header-search"
+                      asp-controller="Furniture"
+                      asp-action="Index"
+                      method="get">
+
+                    <input type="text"
+                           id="globalSearch"
+                           name="search"
+                           placeholder="Пошук меблів..."
+                           autocomplete="off" />
+
+                    <button type="submit">
+                        🔍
+                    </button>
+
+                </form>
+
+                <div id="searchResults"></div>
+
+            </div>
+
+            <div id="searchResults"></div>
+
+            <div id="searchResults"></div>
+
+
+            
+
+            <!-- CART -->
+
+            <div class="header-icons">
+                <partial name="_LoginPartial" />
+
+                @using Newtonsoft.Json
+                @using FurnitureStore.Models
+
+                @{
+                    var cartCount = 0;
+
+                    var cart = Context.Session.GetString("Cart");
+
+                    if (cart != null)
+                    {
+                        var items = JsonConvert.DeserializeObject<List<CartItem>>(cart);
+
+                        cartCount = items.Sum(x => x.Quantity);
+                    }
+                }
+
+                
+                <a asp-controller="Cart"
+                   asp-action="Index"
+                   class="cart-link">
+
+                    🛒 Кошик
+
+                    @if (cartCount > 0)
+                    {
+                        <span class="cart-badge">
+
+                            @cartCount
+
+                        </span>
+                    }
+
+                </a>
+               
+
+               
+
+            </div>
+
+        </div>
+
+        <nav class="bottom-nav">
+
+            <!-- CATALOG BUTTON -->
+
+            <div class="catalog-dropdown">
+
+                <button class="catalog-btn">
+
+                    ☰ Каталог товарів
+
+                </button>
+
+                <div class="catalog-menu">
+
+                    <a href="/Furniture/Category?category=Шафи">
+                        Шафи
+                    </a>
+
+                    <a href="/Furniture/Category?category=Дивани">
+                        Дивани
+                    </a>
+
+                    <a href="/Furniture/Category?category=Ліжка">
+                        Ліжка
+                    </a>
+
+                    <a href="/Furniture/Category?category=Столи">
+                        Столи
+                    </a>
+
+                    <a href="/Furniture/Category?category=Крісла">
+                        Крісла
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <a asp-controller="Home" asp-action="Index">Головна</a>
+
+            <a asp-controller="Furniture" asp-action="Index">Товари</a>
+
+            <a asp-controller="Home" asp-action="About">Про нас</a>
+
+            @if (SignInManager.IsSignedIn(User))
+    {
+        <a asp-controller="Order"
+           asp-action="MyOrders">
+            📦 Мої замовлення
+        </a>
+    }
+
+        </nav>
+
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+    <footer class="footer-modern">
+
+        <div class="footer-container">
+
+            <div class="footer-column">
+
+                <h2>🛋 FurnitureStore</h2>
+
+                <p>
+                    Меблі для вашого комфорту
+                    та затишку.
+                </p>
+
+                <div class="footer-column">
+
+                    <h3>📍 Ми знаходимось</h3>
+
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2547.7405661006137!2d30.296689634771138!3d50.315433386611765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4b4281e35b241%3A0x6e8de81d121c7898!2z0LLRg9C70LjRhtGPINCl0YDQtdGJ0LDRgtC40LosIDMxLCDQkdC-0Y_RgNC60LAsINCa0LjRl9Cy0YHRjNC60LAg0L7QsdC70LDRgdGC0YwsIDA4MTUw!5e0!3m2!1sru!2sua!4v1780395204871!5m2!1sru!2sua"
+                            width="100%"
+                            height="220"
+                            style="border:0;border-radius:15px;"
+                            allowfullscreen=""
+                            loading="lazy">
+                    </iframe>
+
+                </div>
+
+            </div>
+
+            <div class="footer-column footer-links">
+                <h2>Каталог</h2>
+
+                <a href="/Furniture/Category?category=Шафи">Шафи</a>
+                <a href="/Furniture/Category?category=Дивани">Дивани</a>
+                <a href="/Furniture/Category?category=Ліжка">Ліжка</a>
+                <a href="/Furniture/Category?category=Столи">Столи</a>
+                <a href="/Furniture/Category?category=Крісла">Крісла</a>
+            </div>
+
+            
+                <div class="footer-column">
+                    <h3>Інформація</h3>
+
+                    <a href="/Home/About">Про нас</a>
+
+                    <a asp-controller="Home"
+                       asp-action="FAQ"
+                       asp-fragment="order">
+                        Як оформити замовлення?
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="FAQ"
+                       asp-fragment="payment">
+                        Способи оплати
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="FAQ"
+                       asp-fragment="delivery">
+                        Доставка
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="FAQ"
+                       asp-fragment="return">
+                        Повернення товару
+                    </a>
+                </div>
+
+            
+
+            <div class="footer-column">
+
+                <h3>Контакти</h3>
+
+                <p>📍 м. Боярка, вул. Меблева, 12</p>
+                <p>📞 +380 99 999 99 99</p>
+                <p>✉ meblivmagazin37@gmail.com</p>
+
+                <div class="footer-social">
+
+                    <a href="https://instagram.com/furniturestore.ua"
+                       target="_blank"
+                       title="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="https://t.me/furniturestore"
+                       target="_blank"
+                       title="Telegram">
+                        <i class="bi bi-telegram"></i>
+                    </a>
+
+                    <a href="https://youtube.com/furniturestore"
+                       target="_blank"
+                       title="YouTube">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 FurnitureStore.
+
+        </div>
+
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="toast-container position-fixed top-0 end-0 p-3">
+
+            <div class="custom-toast" id="toastMessage">
+
+                @TempData["Success"]
+
+            </div>
+
+        </div>
+    }
+    <script>
+
+        setTimeout(() => {
+
+            const toast = document.getElementById("toastMessage");
+
+            if (toast) {
+                toast.style.opacity = "0";
+
+                setTimeout(() => {
+                    toast.remove();
+                }, 500);
+            }
+
+        }, 2500);
+
+    </script>
+
+    <script>
+
+        const searchInput = document.getElementById("globalSearch");
+        const searchResults = document.getElementById("searchResults");
+
+        searchInput.addEventListener("input", async function () {
+
+            const term = this.value;
+
+            if (term.length < 1) {
+                searchResults.style.display = "none";
+                return;
+            }
+
+            const response = await fetch(`/Furniture/SearchProducts?term=${term}`);
+
+            const data = await response.json();
+
+            searchResults.innerHTML = "";
+
+            if (data.length === 0) {
+                searchResults.style.display = "none";
+                return;
+            }
+
+            data.forEach(item => {
+
+                searchResults.innerHTML += `
+                    <a href="/Furniture/Details/${item.id}" class="search-item">
+                        ${item.name}
+                    </a>
+                `;
+
+            });
+
+            searchResults.style.display = "block";
+
+        });
+
+    </script>
+</body>
+</html>

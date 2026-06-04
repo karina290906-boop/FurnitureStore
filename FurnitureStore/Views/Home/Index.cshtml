@@ -1,0 +1,113 @@
+﻿@model IEnumerable<FurnitureStore.Models.Furniture>
+
+@{
+    ViewData["Title"] = "Головна";
+}
+<section class="hero-section">
+
+    <div class="hero-left">
+
+        <h1>
+            Меблі для вашого
+            ідеального дому
+        </h1>
+
+        <p>
+            Стильні рішення для затишку та комфорту
+        </p>
+
+        <a asp-controller="Furniture"
+           asp-action="Index"
+           class="hero-btn">
+            Перейти до каталогу
+        </a>
+
+    </div>
+
+    <div class="hero-right">
+
+        <img src="~/images/hero.jpg.png" alt="Меблі" />
+
+    </div>
+
+</section>
+
+<section class="advantages-section">
+
+    <div class="advantage-card">
+        <div class="advantage-icon">🚚</div>
+        <h3>Безкоштовна доставка</h3>
+        <p>для замовлень від 50 000 грн</p>
+    </div>
+
+    <div class="advantage-card">
+        <div class="advantage-icon">🛡️</div>
+        <h3>Гарантія якості</h3>
+        <p>на всю продукцію</p>
+    </div>
+
+    <div class="advantage-card">
+        <div class="advantage-icon">↩️</div>
+        <h3>Повернення 14 днів</h3>
+        <p>легко та без питань</p>
+    </div>
+
+    <div class="advantage-card">
+        <div class="advantage-icon">💬</div>
+        <h3>Підтримка 24/7</h3>
+        <p>ми завжди на зв'язку</p>
+    </div>
+
+</section>
+
+<section class="categories-section">
+
+    <h2>Категорії</h2>
+
+    <div class="category-buttons">
+
+        <a href="/Furniture/Category?category=Шафи">Шафи</a>
+
+        <a href="/Furniture/Category?category=Дивани">Дивани</a>
+
+        <a href="/Furniture/Category?category=Ліжка">Ліжка</a>
+
+        <a href="/Furniture/Category?category=Столи">Столи</a>
+
+        <a href="/Furniture/Category?category=Крісла">Крісла</a>
+
+    </div>
+
+</section>
+
+<section class="popular-products">
+
+    <h2>Популярні товари</h2>
+
+    <div class="products-grid">
+
+        @foreach (var item in Model.Take(6))
+        {
+            <div class="product-card">
+
+                <img src="@item.ImageUrl" alt="@item.Name" />
+
+                <h3>@item.Name</h3>
+
+                <p>@item.Category</p>
+
+                <h4>@item.Price грн</h4>
+
+                <a asp-controller="Furniture"
+                   asp-action="Details"
+                   asp-route-id="@item.Id"
+                   class="details-btn">
+                    Детальніше
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</section>

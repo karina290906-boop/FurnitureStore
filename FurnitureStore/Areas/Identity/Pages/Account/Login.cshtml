@@ -1,0 +1,71 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<h1>Вхід</h1>
+
+<div class="auth-page">
+
+    <section>
+        <form id="account" method="post">
+
+            <h2>Увійдіть в акаунт</h2>
+
+            <hr />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email"
+                       class="form-control"
+                       placeholder="Введіть email" />
+
+                <label>Електронна пошта</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password"
+                       class="form-control"
+                       placeholder="Введіть пароль" />
+
+                <label>Пароль</label>
+            </div>
+
+            <div class="checkbox mb-3">
+                <label>
+                    <input asp-for="Input.RememberMe" />
+                    Запам’ятати мене
+                </label>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Увійти
+            </button>
+
+            <div class="auth-links">
+
+                <a asp-page="./ForgotPassword">
+                    Забули пароль?
+                </a>
+
+                <a asp-page="./Register">
+                    Створити акаунт
+                </a>
+
+                <a asp-page="./ResendEmailConfirmation">
+                    Повторно надіслати підтвердження
+                </a>
+
+            </div>
+
+        </form>
+    </section>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

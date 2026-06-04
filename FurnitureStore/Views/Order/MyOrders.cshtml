@@ -1,0 +1,96 @@
+﻿@model IEnumerable<FurnitureStore.Models.Order>
+
+@{
+    ViewData["Title"] = "Мої замовлення";
+}
+
+<h1 class="mb-4">📦 Мої замовлення</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Ви ще не зробили жодного замовлення.
+    </div>
+}
+else
+{
+    <table class="table table-bordered">
+
+        <thead class="table-dark">
+            <tr>
+                <th>№</th>
+                <th>Дата</th>
+                <th>Сума</th>
+                <th>Доставка</th>
+                <th>Оплата</th>
+                <th>Статус</th>
+                <th>Дія</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.Id</td>
+
+                    <td>
+                        @item.OrderDate.ToString("dd.MM.yyyy HH:mm")
+                    </td>
+
+                    <td>
+                        @item.TotalPrice.ToString("N2") грн
+                    </td>
+
+                    <td>
+                        @item.DeliveryType
+                    </td>
+
+                    <td>
+                        @item.PaymentType
+                    </td>
+
+                    <td>
+                        @item.Status
+                    </td>
+
+                    <td>
+
+                        @if (item.Status == "В обробці"
+                       || item.Status == "Підтверджено"
+                       || item.Status == "Відправлено")
+                        {
+                            <a asp-action="ReturnOrder"
+                               asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm">
+                                ↩ Повернути
+                            </a>
+                        }
+                        else if (item.Status == "Повернення оформлено")
+                        {
+                            <span class="text-warning">
+                                Заявка подана
+                            </span>
+                        }
+                        else if (item.Status == "Повернення підтверджено")
+                        {
+                            <span class="text-success">
+                                Повернення виконано
+                            </span>
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+}

@@ -1,0 +1,38 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<div class="auth-buttons">
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <span class="user-name">
+            @(UserManager.GetUserName(User)?.Split('@')[0])
+        </span>
+
+        <form asp-area="Identity"
+              asp-page="/Account/Logout"
+              method="post">
+
+            <button type="submit" class="logout-btn">
+                Вийти
+            </button>
+
+        </form>
+    }
+    else
+    {
+        <a asp-area="Identity"
+           asp-page="/Account/Register"
+           class="auth-link">
+            Реєстрація
+        </a>
+
+        <a asp-area="Identity"
+           asp-page="/Account/Login"
+           class="auth-link">
+            Увійти
+        </a>
+    }
+
+</div>

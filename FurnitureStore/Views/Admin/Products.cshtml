@@ -1,0 +1,100 @@
+﻿@model IEnumerable<FurnitureStore.Models.Furniture>
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-header">
+    <h1>📦 Товари</h1>
+
+    <p class="text-muted">
+        Всього товарів: <strong>@Model.Count()</strong>
+    </p>
+
+    <a asp-controller="Furniture"
+       asp-action="Create"
+       class="btn btn-success mb-4">
+        ➕ Додати товар
+    </a>
+</div>
+
+<div class="card shadow border-0">
+
+    <div class="card-body p-0">
+
+        <table class="table table-hover mb-0">
+
+            <thead style="background:#b67a42;color:white;">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Назва</th>
+                    <th>Категорія</th>
+                    <th>Ціна</th>
+                    <th>Кількість</th>
+                    <th width="180">Дії</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.Id</td>
+
+                        <td>
+                            <strong>@item.Name</strong>
+                        </td>
+
+                        <td>@item.Category</td>
+
+                        <td class="text-success fw-bold">
+                            @item.Price.ToString("N2") грн
+                        </td>
+
+                        <td>
+                            @if (item.QuantityInStock > 0)
+                            {
+                                <span class="badge bg-success">
+                                    @item.QuantityInStock шт.
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Немає
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+
+                            <a asp-controller="Furniture"
+                               asp-action="Edit"
+                               asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm">
+                                ✏️ Редагувати
+                            </a>
+
+                            <a asp-controller="Furniture"
+                               asp-action="Delete"
+                               asp-route-id="@item.Id"
+                               class="btn btn-danger btn-sm">
+                                🗑 Видалити
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
